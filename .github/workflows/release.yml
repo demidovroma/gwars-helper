@@ -37,6 +37,7 @@ jobs:
 
       - name: Sign Firefox XPI (unlisted)
         if: env.AMO_ISSUER != ''
+        continue-on-error: true
         env:
           AMO_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_SECRET: ${{ secrets.AMO_JWT_SECRET }}

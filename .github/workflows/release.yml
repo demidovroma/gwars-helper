@@ -1,0 +1,81 @@
+name: Auto Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths: [ 'manifest.json' ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build extension
+        run: |
+          npm ci || npm install
+          node build.js
+
+      - name: Get version and paths
+        id: meta
+        run: |
+          VERSION=$(jq -r '.version' manifest.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "out_dir=releases/gw-helper-v$VERSION" >> $GITHUB_OUTPUT
+          echo "zip_path=releases/gw-helper-v$VERSION.zip" >> $GITHUB_OUTPUT
+
+      - name: Prepare Chromium ZIP with README
+        run: |
+          cp "${{ steps.meta.outputs.zip_path }}" gwars-helper.zip
+          if [ -f INSTALL.txt ]; then zip -j gwars-helper.zip INSTALL.txt; fi
+
+      - name: Sign Firefox XPI (unlisted)
+        if: env.AMO_ISSUER != ''
+        env:
+          AMO_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          MANIFEST="${{ steps.meta.outputs.out_dir }}/manifest.json"
+          jq 'if .background.service_worker then .background.scripts = [.background.service_worker] else . end' "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
+
+          npx web-ext sign --channel=unlisted \
+            --source-dir="${{ steps.meta.outputs.out_dir }}" \
+            --artifacts-dir=./ff-artifacts \
+            --api-key="$AMO_ISSUER" \
+            --api-secret="$AMO_SECRET"
+          cp ff-artifacts/*.xpi gwars-helper.xpi
+
+      - name: Generate Firefox updates.json
+        run: |
+          BASE="https://github.com"
+          PATH_XPI="/${{ github.repository }}/releases/latest/download/gwars-helper.xpi"
+          cat <<EOF > updates.json
+          {
+            "addons": {
+              "gw-helper-direct@tardem.ru": {
+                "updates": [
+                  {
+                    "version": "${{ steps.meta.outputs.version }}",
+                    "update_link": "${BASE}${PATH_XPI}"
+                  }
+                ]
+              }
+            }
+          }
+          EOF
+
+      - name: Upload to Public Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: v${{ steps.meta.outputs.version }}
+          files: |
+            gwars-helper.zip
+            gwars-helper.xpi
+            updates.json

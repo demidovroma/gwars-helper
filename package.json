@@ -1,0 +1,12 @@
+{
+  "name": "GW-helper",
+  "version": "1.11.0",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.6.1",
+    "esbuild": "^0.24.0"
+  }
+}

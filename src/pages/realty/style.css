@@ -1,0 +1,51 @@
+.gw-realty-stats {
+    font-size: 8pt;
+    color: #2d592d;
+    font-weight: bold;
+}
+
+tr.gw-realty-neutral td {
+    background-color: #c8f7c8 !important;
+}
+
+.gw-realty-onln-btn {
+    cursor: pointer;
+    color: #005500;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.gw-realty-onln-btn:hover {
+    color: #cc0000;
+}
+
+.gw-realty-popup {
+    position: absolute;
+    z-index: 9999;
+    background-color: #f0fff0;
+    border: 1px solid #336633;
+    border-radius: 4px;
+    padding: 6px 10px;
+    box-shadow: 0 3px 10px rgba(0, 51, 0, 0.25);
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 8pt;
+    color: #003300;
+    line-height: 1.4;
+}
+
+.gw-realty-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    border-bottom: 1px solid #99c299;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+}
+
+.gw-realty-popup-close {
+    cursor: pointer;
+    color: #cc0000;
+    font-weight: bold;
+}

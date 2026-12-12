@@ -1,0 +1,105 @@
+.gw-walk-panel {
+    box-sizing: border-box;
+    margin: 0 0 10px;
+    padding: 6px 8px;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    height: auto;
+}
+
+.gw-walk-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #99c299;
+}
+
+.gw-walk-stats {
+    font-size: 8pt;
+    color: #2d592d;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid #99c299;
+}
+
+.gw-walk-stats:empty {
+    display: none;
+}
+
+.gw-walk-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.gw-walk-minimap-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 5px;
+    border-top: 1px solid #99c299;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+/* Компактные кнопки-плашки (для процентов ботов и масштаба миникарты) */
+.gw-walk-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid #8eb38e;
+    background-color: #f4fbf4;
+    color: #2d592d;
+    font-size: 7.5pt;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+.gw-walk-chip:hover {
+    border-color: #2e7d32;
+    background-color: #e2f5e2;
+}
+
+.gw-walk-chip input[type="checkbox"],
+.gw-walk-chip input[type="radio"] {
+    display: none !important;
+}
+
+.gw-walk-chip:has(input:checked) {
+    background-color: #2e7d32;
+    border-color: #1b5e20;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Убираем полупрозрачность плашек на карте */
+.floatdiv,
+div[id^="floatlayer"] {
+    opacity: 1 !important;
+}
+
+/* Подсветка клетки с ботом на карте */
+.gw-bot-highlighted {
+    outline: 2px solid #ff0000 !important;
+    outline-offset: -2px !important;
+    background-color: rgba(255, 0, 0, 0.35) !important;
+}
+
+/* Подсветка плавающей плашки с именем бота */
+.gw-float-highlighted {
+    background-color: #cc0000 !important;
+    color: #ffffff !important;
+    border: 1px solid #660000 !important;
+    font-weight: bold !important;
+}

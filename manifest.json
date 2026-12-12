@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "GWars Helper",
+  "version": "1.11.0",
+  "description": "Модульное расширение для gwars.io",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gw-helper-direct@tardem.ru",
+      "strict_min_version": "140.0",
+      "update_url": "https://github.com/demidovroma/gwars-helper/releases/latest/download/updates.json",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon-48.png"],
+      "matches": ["*://*.gwars.io/*"]
+    }
+  ],
+  "icons": {
+    "16": "src/common/icons/app/icon-16.png",
+    "24": "src/common/icons/app/icon-24.png",
+    "32": "src/common/icons/app/icon-32.png",
+    "48": "src/common/icons/app/icon-48.png",
+    "64": "src/common/icons/app/icon-64.png",
+    "96": "src/common/icons/app/icon-96.png",
+    "128": "src/common/icons/app/icon-128.png",
+    "256": "src/common/icons/app/icon-256.png",
+    "512": "src/common/icons/app/icon-512.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "GWars Helper",
+    "default_icon": {
+      "16": "src/common/icons/app/icon-16.png",
+      "24": "src/common/icons/app/icon-24.png",
+      "32": "src/common/icons/app/icon-32.png",
+      "48": "src/common/icons/app/icon-48.png",
+      "64": "src/common/icons/app/icon-64.png",
+      "96": "src/common/icons/app/icon-96.png",
+      "128": "src/common/icons/app/icon-128.png",
+      "256": "src/common/icons/app/icon-256.png",
+      "512": "src/common/icons/app/icon-512.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.gwars.io/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ]
+}

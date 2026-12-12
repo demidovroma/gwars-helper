@@ -1,0 +1,106 @@
+/*.gw-syndicate-panel {*/
+/*    margin-bottom: 8px;*/
+/*    box-sizing: border-box;*/
+/*}*/
+
+.gw-syn-lvl-input {
+    width: 45px;
+}
+
+.gw-syn-stats {
+    font-size: 8pt;
+    color: #2d592d;
+    font-weight: bold;
+}
+
+.gwfilter-counter {
+    margin-left: 8px;
+    color: #990000;
+    font-weight: bold;
+}
+
+.gw-syn-analyze-btn {
+    cursor: pointer;
+    padding: 1px 8px;
+    font-weight: bold;
+}
+
+/* Карточка сводки анализа протокола */
+.gw-syn-report {
+    width: 90%;
+    margin: 6px auto 10px auto;
+    padding: 8px 10px;
+    background-color: #f2fbf2;
+    border: 1px solid #7aa37a;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 8pt;
+    color: #003300;
+}
+
+.gw-syn-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #99c299;
+}
+
+.gw-syn-report-close {
+    cursor: pointer;
+}
+
+.gw-syn-report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+}
+
+.gw-syn-card {
+    background: #ffffff;
+    border: 1px solid #b5d6b5;
+    border-radius: 3px;
+    padding: 6px 8px;
+}
+
+.gw-syn-card-title {
+    font-weight: bold;
+    color: #004400;
+    border-bottom: 1px solid #d0eed0;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+}
+
+.gw-syn-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+}
+
+.gw-syn-mini-table td {
+    padding: 1px 2px;
+    border-bottom: 1px dotted #e0eee0;
+}
+
+.gw-syn-realty-item {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dotted #d0eed0;
+    line-height: 1.35;
+}
+
+.gw-syn-empty {
+    color: #668866;
+    font-style: italic;
+}
+
+.gw-pos {
+    color: #007700;
+}
+
+.gw-neg {
+    color: #cc0000;
+}

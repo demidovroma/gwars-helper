@@ -1,0 +1,10 @@
+.gw-threads-panel {
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.gw-threads-stats {
+    font-size: 8pt;
+    color: #2d592d;
+    font-weight: bold;
+}

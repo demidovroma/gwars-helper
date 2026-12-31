@@ -19,7 +19,7 @@ const DEFAULT_SETTINGS = {
     onlyWaves: false
 };
 
-export async function initWargroup() {
+export async function initWargroupAttacks() {
     const firstTable = document.querySelector('table.withborders');
     if (!firstTable || document.querySelector('.gw-wargroup-panel')) return;
 

@@ -11,7 +11,7 @@ const version = manifest.version || '1.0';
 
 const releaseName = `gw-helper-v${version}`;
 const OUT_DIR = isWatch
-    ? path.join('dist', 'default')
+    ? path.join('dist')
     : path.join('releases', releaseName);
 
 const ENTRY_POINT = 'src/content.js';
